@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>learnflight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+
+    .hidden {
+      display: none;
+    }
+
+
+    .keypad {
+      max-width: 300px;
+      margin: 60px auto;
+    }
+
+
+    .display {
+      font-size: 24px;
+      padding: 10px;
+      margin-bottom: 15px;
+      background: #020617;
+      border-radius: 6px;
+      letter-spacing: 4px;
+    }
+
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+
+    button {
+      font-size: 18px;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+
+    .num { background: #1e293b; color: white; }
+    .del { background: #7f1d1d; color: white; }
+    .go  { background: #15803d; color: white; grid-column: span 3; }
+
+
+    input {
+      width: 90%;
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+
+    iframe {
+      width: 100%;
+      max-width: 560px;
+      height: 315px;
+      margin-top: 20px;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- PASSCODE SCREEN -->
+  <div id="lockScreen" class="keypad">
+    <h2>Enter Passcode</h2>
+    <div class="display" id="display">----</div>
+
+
+    <div class="keys">
+      <button class="num" onclick="press('1')">1</button>
+      <button class="num" onclick="press('2')">2</button>
+      <button class="num" onclick="press('3')">3</button>
+      <button class="num" onclick="press('4')">4</button>
+      <button class="num" onclick="press('5')">5</button>
+      <button class="num" onclick="press('6')">6</button>
+      <button class="num" onclick="press('7')">7</button>
+      <button class="num" onclick="press('8')">8</button>
+      <button class="num" onclick="press('9')">9</button>
+      <button class="del" onclick="back()">X</button>
+      <button class="num" onclick="press('0')">0</button>
+      <button class="del" onclick="back()">⌫</button>
+      <button class="go" onclick="check()">➜ GO</button>
+    </div>
+  </div>
+
+
+  <!-- MAIN SITE -->
+  <div id="mainSite" class="hidden">
+    <h1>LearnFlight</h1>
+    <input id="youtubeUrl" placeholder="Paste YouTube link here">
+    <br>
+    <button onclick="playVideo()">Play Video</button>
+    <div id="player"></div>
+  </div>
+
+
+  <script>
+    const correctCode = "1234"; // 🔐 CHANGE THIS
+    let entered = "";
+
+
+    function press(num) {
+      if (entered.length < 8) {
+        entered += num;
+        update();
+      }
+    }
+
+
+    function back() {
+      entered = entered.slice(0, -1);
+      update();
+    }
+
+
+    function update() {
+      document.getElementById("display").textContent =
+        entered.replace(/./g, "•") || "----";
+    }
+
+
+    function check() {
+      if (entered === correctCode) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("mainSite").classList.remove("hidden");
+      } else {
+        alert("Wrong passcode");
+        entered = "";
+        update();
+      }
+    }
+
+
+    function playVideo() {
+      const url = document.getElementById("youtubeUrl").value;
+      const id =
+        url.split("v=")[1]?.split("&")[0] ||
+        url.split("youtu.be/")[1];
+
+
+      if (!id) {
+        alert("Invalid YouTube link");
+        return;
+      }
+
+
+      document.getElementById("player").innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${id}"
+          allowfullscreen>
+        </iframe>`;
+    }
+  </script>
+
+
+</body>
+</html>
